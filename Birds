@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bird Cards</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+#app {
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card {
+  width:90vw;
+  max-width:350px;
+  height:70vh;
+  position:relative;
+  perspective:1000px;
+}
+
+.inner {
+  width:100%;
+  height:100%;
+  transition:0.6s;
+  transform-style:preserve-3d;
+}
+
+.card.flip .inner {
+  transform:rotateY(180deg);
+}
+
+.front, .back {
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  overflow:hidden;
+  backface-visibility:hidden;
+}
+
+.front img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.back {
+  background:#1e2a38;
+  color:white;
+  transform:rotateY(180deg);
+  padding:20px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.back h2 {
+  margin:0 0 10px 0;
+}
+
+.back p {
+  margin:4px 0;
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const birds = [
+{
+  name: "Mute Swan",
+  latin: "Cygnus olor",
+  status: "Resident",
+  wingspan: "200–240 cm",
+  features: "Large white waterbird with long neck and orange bill with black knob",
+  location: "Lakes, rivers, wetlands across Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Mute_swan_flies_arp.jpg"
+},
+{
+  name: "Whooper Swan",
+  latin: "Cygnus cygnus",
+  status: "Winter visitor",
+  wingspan: "205–275 cm",
+  features: "Large white swan with yellow and black bill, long neck",
+  location: "Northern Europe; winters in central and western Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Whooper_swan_taking_off.jpg"
+},
+{
+  name: "Bewick's Swan",
+  latin: "Cygnus columbianus",
+  status: "Winter visitor",
+  wingspan: "180–210 cm",
+  features: "Small swan with yellow and black bill pattern",
+  location: "Breeds in Arctic Russia; winters across Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Cygnus_columbianus.jpg"
+},
+{
+  name: "Greylag Goose",
+  latin: "Anser anser",
+  status: "Resident",
+  wingspan: "147–180 cm",
+  features: "Large grey goose with orange bill and pale legs",
+  location: "Wetlands, fields, lakes across Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Greylag_Goose.jpg"
+},
+{
+  name: "Canada Goose",
+  latin: "Branta canadensis",
+  status: "Resident",
+  wingspan: "127–185 cm",
+  features: "Large goose with black head and neck, white cheek patch",
+  location: "Introduced across Europe; lakes, rivers, fields",
+  image: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Canada_goose_in_flight.jpg"
+},
+{
+  name: "Barnacle Goose",
+  latin: "Branta leucopsis",
+  status: "Winter visitor",
+  wingspan: "130–145 cm",
+  features: "Black and white goose with white face and black neck",
+  location: "Breeds Arctic islands; winters in northern and western Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Barnacle_Goose.jpg"
+},
+{
+  name: "Mallard",
+  latin: "Anas platyrhynchos",
+  status: "Resident",
+  wingspan: "81–98 cm",
+  features: "Familiar duck; males have glossy green head, yellow bill",
+  location: "Lakes, rivers, wetlands throughout Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Mallard_male.jpg"
+},
+{
+  name: "Teal",
+  latin: "Anas crecca",
+  status: "Resident",
+  wingspan: "53–59 cm",
+  features: "Small dabbling duck; males have green speculum and chestnut head",
+  location: "Marshes, wetlands, lakes in Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/e/e6/Common_Teal.jpg"
+},
+{
+  name: "Wigeon",
+  latin: "Anas penelope",
+  status: "Winter visitor",
+  wingspan: "71–80 cm",
+  features: "Medium duck; males have cinnamon head with cream forehead",
+  location: "Wetlands and flooded fields across Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/1/1d/Eurasian_Wigeon.jpg"
+},
+{
+  name: "Pintail",
+  latin: "Anas acuta",
+  status: "Winter visitor",
+  wingspan: "80–95 cm",
+  features: "Elegant duck; males have long pointed tail and chocolate head",
+  location: "Shallow wetlands across Europe",
+  image: "https://upload.wikimedia.org/wikipedia/commons/3/32/Northern_Pintail.jpg"
+}
+];
